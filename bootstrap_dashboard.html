@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBT_06 B2 — Bootstrap Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background: #f4f6f9; }
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: #1a1a2e;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            padding-top: 20px;
+        }
+        .sidebar-brand { color: #e94560; font-weight: 700; font-size: 1.2rem; padding: 0 20px 20px; display: block; }
+        .sidebar .nav-link { color: #aaa; padding: 10px 20px; border-radius: 0; transition: all 0.2s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff; background: rgba(233,69,96,0.15); border-left: 3px solid #e94560; }
+        .sidebar .nav-link i { margin-right: 10px; width: 18px; }
+        .main-content { margin-left: 240px; padding: 0; }
+        .topbar { background: #fff; padding: 12px 24px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+        .stat-card { border: none; border-radius: 12px; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-3px); }
+        .stat-icon { font-size: 2rem; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+<!-- ===== SIDEBAR CỐ ĐỊNH TRÁI ===== -->
+<!-- position-fixed trong style, danh sách menu dọc dùng list-group / nav -->
+<aside class="sidebar">
+    <a class="sidebar-brand" href="#">📊 AdminPanel</a>
+    <hr class="border-secondary mx-3">
+    <nav class="nav flex-column">
+        <a class="nav-link active" href="#"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a class="nav-link" href="#"><i class="bi bi-bag"></i>Đơn hàng</a>
+        <a class="nav-link" href="#"><i class="bi bi-box-seam"></i>Sản phẩm</a>
+        <a class="nav-link" href="#"><i class="bi bi-people"></i>Khách hàng</a>
+        <a class="nav-link" href="#"><i class="bi bi-bar-chart"></i>Báo cáo</a>
+        <a class="nav-link" href="#"><i class="bi bi-star"></i>Đánh giá</a>
+        <a class="nav-link" href="#"><i class="bi bi-megaphone"></i>Khuyến mãi</a>
+        <hr class="border-secondary mx-3">
+        <a class="nav-link" href="#"><i class="bi bi-gear"></i>Cài đặt</a>
+        <a class="nav-link text-danger" href="#"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a>
+    </nav>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+
+    <!-- TOPBAR: breadcrumb + user dropdown -->
+    <div class="topbar d-flex align-items-center justify-content-between">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#" class="text-muted text-decoration-none">AdminPanel</a></li>
+                <li class="breadcrumb-item active text-dark fw-semibold">Dashboard</li>
+            </ol>
+        </nav>
+
+        <div class="d-flex align-items-center gap-3">
+            <!-- Notification bell -->
+            <button class="btn btn-light btn-sm position-relative">
+                <i class="bi bi-bell"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge bg-danger" style="font-size:9px">5</span>
+            </button>
+
+            <!-- User dropdown -->
+            <div class="dropdown">
+                <button class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                    <div style="width:28px;height:28px;background:#e94560;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;">LB</div>
+                    Lê Duy Bách
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Hồ sơ</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Cài đặt</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-4">
+
+        <!-- ALERT thành công -->
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+            <div><strong>Cập nhật thành công!</strong> Đơn hàng #DH2024-0129 đã được xác nhận và đang chờ giao hàng.</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- ROW 1: 4 STAT CARDS -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card bg-primary text-white">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="mb-0 small opacity-75">Doanh thu hôm nay</p>
+                            <h4 class="fw-bold mb-0">48.3tr</h4>
+                            <small class="opacity-75">↑ 12% so hôm qua</small>
+                        </div>
+                        <i class="bi bi-currency-dollar stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card bg-success text-white">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="mb-0 small opacity-75">Đơn hàng mới</p>
+                            <h4 class="fw-bold mb-0">127</h4>
+                            <small class="opacity-75">↑ 8% so hôm qua</small>
+                        </div>
+                        <i class="bi bi-bag-check stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card bg-warning text-white">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="mb-0 small opacity-75">Khách hàng mới</p>
+                            <h4 class="fw-bold mb-0">34</h4>
+                            <small class="opacity-75">↓ 3% so hôm qua</small>
+                        </div>
+                        <i class="bi bi-person-plus stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card bg-danger text-white">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="mb-0 small opacity-75">Đơn chờ xử lý</p>
+                            <h4 class="fw-bold mb-0">12</h4>
+                            <small class="opacity-75">Cần xử lý ngay</small>
+                        </div>
+                        <i class="bi bi-exclamation-triangle stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: TABLE ĐƠN HÀNG -->
+        <div class="card mb-4 border-0 shadow-sm">
+            <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                <h6 class="fw-bold mb-0">📋 Danh sách đơn hàng gần đây</h6>
+                <a href="#" class="btn btn-sm btn-outline-danger">Xem tất cả</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Ngày đặt</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>#DH2024-0131</code></td>
+                                <td>Nguyễn Văn A</td>
+                                <td>iPhone 15 Pro (1)</td>
+                                <td class="fw-semibold text-danger">27.990.000đ</td>
+                                <td>27/05/2025</td>
+                                <td><span class="badge bg-success">Đã giao</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td><code>#DH2024-0130</code></td>
+                                <td>Trần Thị B</td>
+                                <td>MacBook Air M3</td>
+                                <td class="fw-semibold text-danger">32.490.000đ</td>
+                                <td>26/05/2025</td>
+                                <td><span class="badge bg-warning text-dark">Đang giao</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td><code>#DH2024-0129</code></td>
+                                <td>Lê Văn C</td>
+                                <td>Sony WH-1000XM5</td>
+                                <td class="fw-semibold text-danger">8.490.000đ</td>
+                                <td>25/05/2025</td>
+                                <td><span class="badge bg-info">Đang chuẩn bị</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td><code>#DH2024-0128</code></td>
+                                <td>Phạm Thị D</td>
+                                <td>Apple Watch S9</td>
+                                <td class="fw-semibold text-danger">11.990.000đ</td>
+                                <td>24/05/2025</td>
+                                <td><span class="badge bg-danger">Đã hủy</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td><code>#DH2024-0127</code></td>
+                                <td>Hoàng Văn E</td>
+                                <td>Samsung S24 Ultra</td>
+                                <td class="fw-semibold text-danger">25.990.000đ</td>
+                                <td>23/05/2025</td>
+                                <td><span class="badge bg-secondary">Chờ xác nhận</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Chi tiết</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 3: SEARCH FILTER + ACCORDION FAQ -->
+        <div class="row g-3">
+            <!-- Tìm kiếm + filter -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h6 class="fw-bold mb-0">🔍 Tìm kiếm đơn hàng</h6>
+                    </div>
+                    <div class="card-body">
+                        <!-- input-group theo yêu cầu -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" placeholder="Nhập mã đơn hàng, tên KH...">
+                            <button class="btn btn-danger">Tìm</button>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <select class="form-select form-select-sm">
+                                    <option>Trạng thái: Tất cả</option>
+                                    <option>Đã giao</option>
+                                    <option>Đang giao</option>
+                                    <option>Đã hủy</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <input type="date" class="form-control form-control-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h6 class="fw-bold mb-0">❓ FAQ nhanh</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- accordion component của Bootstrap -->
+                        <div class="accordion accordion-flush" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        Cách xử lý đơn hàng bị hủy?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body small text-muted">Vào mục Đơn hàng → lọc "Đã hủy" → kiểm tra lý do → liên hệ khách hàng hoặc hoàn tiền theo quy trình.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Xuất báo cáo doanh thu?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body small text-muted">Vào Báo cáo → chọn khoảng thời gian → nhấn Xuất Excel hoặc PDF. Báo cáo sẽ gửi về email admin.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Thêm sản phẩm mới?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body small text-muted">Vào Sản phẩm → Thêm mới → điền thông tin (tên, giá, mô tả, ảnh) → Lưu. Sản phẩm sẽ hiện trên trang ngay.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

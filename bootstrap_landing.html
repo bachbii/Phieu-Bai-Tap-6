@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBT_06 B1 — Bootstrap Landing Page</title>
+    <!-- Bootstrap 5 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Chỉ dùng CSS tùy chỉnh cho màu sắc đặc biệt và gradient */
+        :root {
+            --brand-red: #e94560;
+        }
+        body { font-family: 'Segoe UI', sans-serif; }
+        .navbar-brand { color: var(--brand-red) !important; font-weight: 700; font-size: 1.3rem; }
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+            min-height: 520px;
+        }
+        .carousel-item { height: 420px; }
+        .carousel-item-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .carousel-item-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .carousel-item-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .card-img-placeholder {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+        }
+        .product-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.12) !important; }
+        .section-title::after {
+            content: ''; display: block; width: 48px; height: 3px;
+            background: var(--brand-red); margin-top: 6px; border-radius: 2px;
+        }
+        footer { background: #1a1a2e; }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">🛒 BootShop</a>
+
+        <!-- Hamburger toggle (Bootstrap tự làm) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu collapse -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#products">Sản phẩm</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Flash Sale</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Về chúng tôi</a></li>
+            </ul>
+
+            <!-- Search -->
+            <div class="d-flex gap-2 me-3">
+                <input class="form-control form-control-sm" type="search" placeholder="Tìm kiếm..." style="width:200px">
+                <button class="btn btn-outline-light btn-sm"><i class="bi bi-search"></i></button>
+            </div>
+
+            <!-- Cart -->
+            <a href="#" class="btn btn-danger btn-sm position-relative">
+                <i class="bi bi-cart3"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">3</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO CAROUSEL ===== -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active carousel-item-1">
+            <div class="carousel-caption d-flex flex-column align-items-start justify-content-center h-100 ps-5">
+                <span class="badge bg-danger mb-2 fs-6">🔥 HOT DEAL</span>
+                <h1 class="display-4 fw-bold text-white">iPhone 15 Pro</h1>
+                <p class="lead text-white-50">Chip A17 Pro, camera 48MP — Giá tốt nhất thị trường</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-danger btn-lg px-4">Mua ngay</a>
+                    <a href="#" class="btn btn-outline-light btn-lg px-4">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item carousel-item-2">
+            <div class="carousel-caption d-flex flex-column align-items-center justify-content-center h-100">
+                <span class="badge bg-warning text-dark mb-2 fs-6">⚡ FLASH SALE</span>
+                <h1 class="display-4 fw-bold text-white">MacBook Air M3</h1>
+                <p class="lead text-white-50">Hiệu năng vượt trội, pin 18 giờ — Giảm 10% hôm nay</p>
+                <a href="#" class="btn btn-light btn-lg px-5">Xem deal</a>
+            </div>
+        </div>
+        <div class="carousel-item carousel-item-3">
+            <div class="carousel-caption d-flex flex-column align-items-end justify-content-center h-100 pe-5">
+                <span class="badge bg-info mb-2 fs-6">🆕 MỚI VỀ</span>
+                <h1 class="display-4 fw-bold text-white">Samsung S24 Ultra</h1>
+                <p class="lead text-white-50">Galaxy AI, bút S-Pen tích hợp, titan cao cấp</p>
+                <a href="#" class="btn btn-info btn-lg px-4 text-white">Khám phá</a>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- ===== PRODUCT GRID ===== -->
+<section class="py-5 bg-light" id="products">
+    <div class="container">
+        <h2 class="section-title fw-bold mb-4">Sản phẩm nổi bật</h2>
+
+        <!-- row + col: 4 cột desktop, 2 cột tablet, 1 cột mobile -->
+        <div class="row g-3">
+
+            <!-- Card 1 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm product-card border-0">
+                    <div class="position-relative">
+                        <div class="card-img-placeholder" style="background: linear-gradient(135deg,#667eea,#764ba2)">📱</div>
+                        <!-- Badge Sale -->
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2 fs-6">-20%</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-light text-secondary mb-2 align-self-start">Điện thoại</span>
+                        <h5 class="card-title">iPhone 15 Pro Max</h5>
+                        <p class="card-text text-muted small flex-grow-1">Chip A17 Pro, 48MP ProRAW, titanium design, USB-C</p>
+                        <div class="mt-2 mb-3">
+                            <span class="fw-bold text-danger fs-5">29.990.000đ</span>
+                            <span class="text-muted text-decoration-line-through ms-2 small">34.990.000đ</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger flex-grow-1">Mua ngay</button>
+                            <!-- Nút Xem nhanh — mở Modal -->
+                            <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#productModal" data-product="iPhone 15 Pro Max">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm product-card border-0">
+                    <div class="position-relative">
+                        <div class="card-img-placeholder" style="background: linear-gradient(135deg,#f093fb,#f5576c)">💻</div>
+                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">HOT</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-light text-secondary mb-2 align-self-start">Laptop</span>
+                        <h5 class="card-title">MacBook Air M3</h5>
+                        <p class="card-text text-muted small flex-grow-1">Chip M3 8-core CPU, 10-core GPU, 8GB RAM, 256GB SSD</p>
+                        <div class="mt-2 mb-3">
+                            <span class="fw-bold text-danger fs-5">32.490.000đ</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger flex-grow-1">Mua ngay</button>
+                            <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#productModal" data-product="MacBook Air M3">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm product-card border-0">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">🎧</div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-light text-secondary mb-2 align-self-start">Âm thanh</span>
+                        <h5 class="card-title">Sony WH-1000XM5</h5>
+                        <p class="card-text text-muted small flex-grow-1">Chống ồn ANC hàng đầu, Hi-Res Audio, pin 30 giờ</p>
+                        <div class="mt-2 mb-3">
+                            <span class="fw-bold text-danger fs-5">8.490.000đ</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger flex-grow-1">Mua ngay</button>
+                            <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#productModal" data-product="Sony WH-1000XM5">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm product-card border-0">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">⌚</div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-light text-secondary mb-2 align-self-start">Đồng hồ</span>
+                        <h5 class="card-title">Apple Watch Ultra 2</h5>
+                        <p class="card-text text-muted small flex-grow-1">Vỏ titanium, màn hình 2000 nits, pin 60 giờ</p>
+                        <div class="mt-2 mb-3">
+                            <span class="fw-bold text-danger fs-5">21.990.000đ</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger flex-grow-1">Mua ngay</button>
+                            <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#productModal" data-product="Apple Watch Ultra 2">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== MODAL Xem nhanh ===== -->
+<!-- data-bs-toggle="modal" + data-bs-target="#productModal" trên button là đủ để kích hoạt -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="modalProductName">Tên sản phẩm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-5">
+                        <div style="height:200px; background: linear-gradient(135deg,#667eea,#764ba2); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:80px;">📱</div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="d-flex gap-2 mb-3">
+                            <span class="badge bg-danger">Còn hàng</span>
+                            <span class="badge bg-success">Free Ship</span>
+                        </div>
+                        <h4 class="fw-bold text-danger">29.990.000đ</h4>
+                        <p class="text-muted mt-2">Chip A17 Pro · Camera 48MP ProRAW · Titanium Design · USB-C · iOS 17</p>
+                        <ul class="list-unstyled mt-3 small text-muted">
+                            <li>✅ Bảo hành 12 tháng chính hãng</li>
+                            <li>✅ Đổi trả 30 ngày miễn phí</li>
+                            <li>✅ Trả góp 0% 12 tháng</li>
+                        </ul>
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-danger px-4">Mua ngay</button>
+                            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-5 text-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <h5 class="text-danger fw-bold">🛒 BootShop</h5>
+                <p class="text-muted small mt-2">Hệ thống bán lẻ công nghệ hàng đầu Việt Nam</p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <h6 class="text-light">Về chúng tôi</h6>
+                <ul class="list-unstyled mt-2">
+                    <li><a href="#" class="text-muted text-decoration-none small">Giới thiệu</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none small">Tuyển dụng</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none small">Tin tức</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <h6 class="text-light">Hỗ trợ</h6>
+                <ul class="list-unstyled mt-2">
+                    <li><a href="#" class="text-muted text-decoration-none small">Bảo hành</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none small">Đổi trả</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none small">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <h6 class="text-light">Liên hệ</h6>
+                <p class="text-muted small mt-2">📞 1800 6789 (Miễn phí)</p>
+                <p class="text-muted small">📧 support@bootshop.vn</p>
+                <p class="text-muted small">📍 TP. Hồ Chí Minh</p>
+            </div>
+        </div>
+        <hr class="border-secondary mt-4">
+        <p class="text-muted text-center small mb-0">© 2025 BootShop — PBT_06 Lê Duy Bách</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Cập nhật tên sản phẩm trong modal khi click
+    const productModal = document.getElementById('productModal');
+    productModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const productName = button.getAttribute('data-product');
+        document.getElementById('modalProductName').textContent = 'Xem nhanh: ' + productName;
+    });
+</script>
+
+</body>
+</html>
